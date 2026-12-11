@@ -1,0 +1,8 @@
+# saved training runs
+runs/*
+!runs/.gitkeep
+__pycache__/
+
+# material from the original video: not ours to publish
+transcript.*
+frames/

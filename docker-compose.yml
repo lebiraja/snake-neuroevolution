@@ -1,0 +1,20 @@
+services:
+  snake:
+    build: .
+    image: nnw-001-snake
+    gpus: all
+    ports:
+      - "127.0.0.1:8101:8000"
+    volumes:
+      - ./snake:/app/snake:ro
+      - ./static:/app/static:ro
+      - ./tests:/app/tests:ro
+      - ./experiments.py:/app/experiments.py:ro
+      - ./benchmark.py:/app/benchmark.py:ro
+      - ./runs:/app/runs
+      - ./results:/app/results
+      - kernel-cache:/cache
+    restart: unless-stopped
+
+volumes:
+  kernel-cache:

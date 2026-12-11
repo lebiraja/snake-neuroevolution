@@ -1,0 +1,7 @@
+# For machines without an NVIDIA GPU. Training is much slower.
+#   docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d
+services:
+  snake:
+    gpus: !reset []
+    environment:
+      SNAKE_DEVICE: cpu

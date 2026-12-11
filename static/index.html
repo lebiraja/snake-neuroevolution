@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b2f25">
+<title>Snake that learns by evolution</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 25h14a5 5 0 0 0 0-10h-8a4 4 0 0 1 0-8h12' fill='none' stroke='%232fb37a' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='7' r='1.4' fill='%23111'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<h1 class="sr">Snake that learns by evolution</h1>
+<main>
+  <section class="panel hud" aria-label="Current game">
+    <dl>
+      <div><dt>Gen</dt><dd id="h-gen">–</dd></div>
+      <div class="green"><dt>Length</dt><dd id="h-len">–</dd></div>
+      <div class="red"><dt>Apples</dt><dd id="h-app">–</dd></div>
+      <div class="yellow"><dt>Best</dt><dd id="h-best">–</dd></div>
+    </dl>
+    <div class="energy" title="Energy: refilled by every apple, the run ends at zero">
+      <span>Energy</span>
+      <div class="bar" id="energy" role="meter" aria-label="Energy" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    </div>
+  </section>
+
+  <section class="arena" id="arena-box" aria-label="Arena">
+    <canvas id="arena" role="img" aria-label="Snake arena"></canvas>
+    <div class="shade" id="shade"></div>
+    <div class="card" id="card"></div>
+    <div class="pill" id="pill" hidden></div>
+    <div class="cause" id="cause" role="status" hidden></div>
+    <div class="conn" id="conn" role="status">Connecting…</div>
+  </section>
+
+  <section class="panel net" aria-label="Neural network">
+    <header><h2>Neural net</h2><p class="key"><span class="pos">positive</span><span class="neg">negative</span></p></header>
+    <div class="fill"><canvas id="net" role="img" aria-label="Live neural network"></canvas></div>
+  </section>
+
+  <section class="panel prog" aria-label="Progress">
+    <header><h2>Progress</h2><p class="key" id="legend"></p><button id="table-btn" class="mini" aria-pressed="false">Table</button></header>
+    <div class="fill" id="chart-box">
+      <svg id="chart" tabindex="0" role="application" aria-label="Apples per generation. Use left and right arrows to read values, Enter to watch that generation."></svg>
+      <div class="tip" id="tip" hidden></div>
+      <div class="table" id="table" hidden></div>
+    </div>
+  </section>
+
+  <section class="panel play" aria-label="Viewer controls">
+    <div class="row">
+      <div class="seg" role="group" aria-label="What to watch">
+        <button data-mode="story" title="Walk through the generations in order">Story</button>
+        <button data-mode="latest" title="Always show the newest champion">Latest</button>
+        <button data-mode="pin" title="Keep watching one generation. Click the progress chart to pick it.">Gen <span id="pin-n">1</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Speed">
+        <button data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="5">5×</button><button data-speed="10">10×</button>
+      </div>
+      <button id="pause" title="Space">Pause</button>
+      <button id="rays" aria-pressed="true" title="R">Rays</button>
+    </div>
+  </section>
+
+  <section class="panel train" aria-label="Training">
+    <div class="status"><b id="t-status">Waiting for server</b><span id="t-info"></span></div>
+    <div class="meter" aria-hidden="true"><i id="t-bar"></i></div>
+    <div class="row">
+      <button id="t-more">30 more generations</button>
+      <button id="t-stop">Stop</button>
+      <button id="t-restart">Train from scratch</button>
+      <span class="confirm" id="confirm" hidden><span>Start over? This run is kept.</span><button id="c-yes" class="danger">Train from scratch</button><button id="c-no">Cancel</button></span>
+    </div>
+  </section>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+numpy==2.4.6
+cupy-cuda12x==14.2.0
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+pytest==9.2.0
+httpx==0.29.0
