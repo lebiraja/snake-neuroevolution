@@ -92,10 +92,17 @@ seeds. Scores are the champion's average over the 256 exam games.
 | Run | Generation 10 | Generation 30 | Each seed at 30 |
 |---|---|---|---|
 | everything on | 17.8 | 34.0 | 33.8, 34.2 |
+| no elites | 15.4 | 27.1 | 28.0, 26.3 |
+| no crossover | 19.6 | 38.3 | 35.9, 40.7 |
 | no mutation | 6.6 | 6.6 | 6.4, 6.7 |
 
-**Without mutation, learning stops.** Crossover only rearranges genes that already exist, so the
-population soon runs out of new combinations that help.
+- **Without mutation, learning stops.** Crossover only rearranges genes that already exist, so the
+  population soon runs out of new combinations that help.
+- **Without elites, the score is lower.** Both runs ended about 6 to 8 apples below the full
+  version. Good brains get lost when every child is changed.
+- **Without crossover, both runs scored higher.** That surprised us. One possible reason is that
+  two good networks can solve the game in different ways, and mixing their weights gives a child
+  that does neither well. Two runs are too few to be sure, so treat this as a question to test.
 
-Runs without crossover, without elites, with 1 game per brain and with 200 brains are still being
-measured.
+Two more variants are in `experiments.py` but have not been measured yet: 1 game per brain, and
+200 brains instead of 2,000.

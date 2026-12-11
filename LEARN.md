@@ -152,14 +152,16 @@ In the network panel, green lines are positive weights and red lines are negativ
 |---|---|---|---|
 | Mean apples over 2,000 new games | 8.5 | 35.5 | 42.6 |
 
-Four lessons, with the full numbers in [docs/results.md](docs/results.md):
+Five lessons, with the full numbers in [docs/results.md](docs/results.md):
 
 1. **It is learning, not luck.** The best of 60,000 random brains averages 8.4 apples.
 2. **Mutation is essential.** Without it the score stayed at 6.6 from generation 10 to 30. Mixing
    old genes cannot invent new ones.
-3. **You get what you reward.** We count apples and not speed, so the champion takes about 23
+3. **A textbook part may not help.** Our two runs without crossover scored higher (38.3 against
+   34.0). Two runs do not prove it, but it shows why you measure instead of assuming.
+4. **You get what you reward.** We count apples and not speed, so the champion takes about 23
    moves per apple and wanders.
-4. **More training has limits.** Generations 30 to 60 added 7 apples, and the last ten added less
+5. **More training has limits.** Generations 30 to 60 added 7 apples, and the last ten added less
    than one. The next step is probably better senses, not more generations.
 
 ## 8. Try it yourself
